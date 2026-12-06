@@ -1,9 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#05070b"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#1e293b" stroke-width="2"/>
-  <path d="M14 20L24 32L14 44" stroke="#00ff9d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M29 44H42" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="48" cy="20" r="4" fill="#00ff9d"/>
-  <circle cx="48" cy="34" r="3" fill="#38bdf8" opacity="0.8"/>
-  <line x1="48" y1="24" x2="48" y2="31" stroke="#38bdf8" stroke-width="2" opacity="0.7"/>
+  <rect width="64" height="64" rx="16" fill="#05070b"/>
+  <circle cx="32" cy="32" r="28" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <!-- Hoodie -->
+  <path d="M12 58 C14 44 50 44 52 58 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Head -->
+  <circle cx="32" cy="29" r="14" fill="#f1c29b"/>
+  <!-- Hair -->
+  <path d="M17 27 C17 14 27 10 36 12 C45 13 48 20 47 27 C43 21 36 18 30 19 C24 18 20 21 17 27 Z" fill="#0b0f17"/>
+  <!-- Headphones -->
+  <path d="M16 29 C16 15 48 15 48 29" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="12" y="24" width="5.5" height="12" rx="2.5" fill="#00ff9d"/>
+  <rect x="46.5" y="24" width="5.5" height="12" rx="2.5" fill="#00ff9d"/>
+  <!-- Nerd Glasses -->
+  <rect x="19" y="24" width="11" height="8.5" rx="2.2" fill="#05070b" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="34" y="24" width="11" height="8.5" rx="2.2" fill="#05070b" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="30" y1="28" x2="34" y2="28" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Glowing Cyber Eyes -->
+  <circle cx="24.5" cy="28.2" r="2" fill="#00ff9d"/>
+  <circle cx="39.5" cy="28.2" r="2" fill="#00ff9d"/>
+  <!-- Smirk -->
+  <path d="M27.5 36.5 Q32 39.5 36.5 35.8" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
 </svg>
