@@ -9,6 +9,7 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar, type ThemePreset } from './components/Navbar';
+import { NerdCompanion } from './components/NerdCompanion';
 import { NeuralBackground } from './components/NeuralBackground';
 import { SkillsSection } from './components/SkillsSection';
 import { PROFILE } from './data/portfolioData';
@@ -207,6 +208,8 @@ export function App() {
           <ArrowUp className="h-4 w-4" />
         </button>
       )}
+
+      <NerdCompanion />
     </div>
   );
 }
