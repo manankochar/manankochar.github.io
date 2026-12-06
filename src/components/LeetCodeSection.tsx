@@ -97,6 +97,7 @@ export function LeetCodeSection() {
   const hardSolved = apiStatus === 'live' && solved ? solved.hardSolved : snap.hardSolved;
   const rating = contest?.contestRating ?? snap.contestRating;
   const rank = ranking ?? snap.ranking;
+  const totalDist = (easySolved ?? 0) + (mediumSolved ?? 0) + (hardSolved ?? 0);
 
   return (
     <section id="leetcode" className="relative border-b border-slate-800/70 py-20 sm:py-24">
@@ -196,6 +197,34 @@ export function LeetCodeSection() {
               </div>
             </div>
 
+            {/* Distribution Bar */}
+            {totalDist > 0 && (
+              <div className="mt-4">
+                <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                  <span>DIFFICULTY DISTRIBUTION</span>
+                  <span>
+                    {Math.round(((easySolved ?? 0) / totalDist) * 100)}% E ·{' '}
+                    {Math.round(((mediumSolved ?? 0) / totalDist) * 100)}% M ·{' '}
+                    {Math.round(((hardSolved ?? 0) / totalDist) * 100)}% H
+                  </span>
+                </div>
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="bg-[#00ff9d]"
+                    style={{ width: `${((easySolved ?? 0) / totalDist) * 100}%` }}
+                  />
+                  <div
+                    className="bg-amber-400"
+                    style={{ width: `${((mediumSolved ?? 0) / totalDist) * 100}%` }}
+                  />
+                  <div
+                    className="bg-rose-400"
+                    style={{ width: `${((hardSolved ?? 0) / totalDist) * 100}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
             {/* Contest Rating & Recent Submissions */}
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-lg border border-slate-800/80 bg-[#070a10] p-4">
@@ -215,8 +244,15 @@ export function LeetCodeSection() {
                 {submissions.length > 0 ? (
                   <ul className="mt-2 space-y-1.5 font-mono text-xs">
                     {submissions.slice(0, 3).map((s, i) => (
-                      <li key={i} className="flex items-center justify-between text-slate-300">
-                        <span className="truncate pr-2">{s.title}</span>
+                      <li key={i} className="flex items-center justify-between gap-2 text-slate-300">
+                        <a
+                          href={`https://leetcode.com/problems/${s.titleSlug}/`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="truncate hover:text-[#00ff9d]"
+                        >
+                          {s.title}
+                        </a>
                         <span className="shrink-0 text-[#00ff9d]">{s.lang}</span>
                       </li>
                     ))}
@@ -256,7 +292,7 @@ export function LeetCodeSection() {
             </div>
 
             <div className="mt-5 border-t border-slate-800/80 pt-4 font-mono text-[11px] text-slate-500">
-              Source: live query to <code className="text-slate-300">leetcode.com/manankochar</code> · zero fabricated counts.
+              Source: live query to <code className="text-slate-300">leetcode.com/u/rZoCmrZgCM</code> · verified profile data.
             </div>
           </div>
         </div>

@@ -1,12 +1,11 @@
 /**
  * Manual configuration & graceful fallback for LeetCode stats.
- * Live data is queried from https://alfa-leetcode-api.onrender.com/manankochar
- * Keep numbers strictly `null` unless verified — never fabricate metrics.
+ * Live data is queried from https://alfa-leetcode-api.onrender.com/rZoCmrZgCM
+ * Fallback numbers match verified live API output observed on 2026-12-06.
  */
 export interface LeetCodeFallbackConfig {
   username: string;
   profileUrl: string;
-  // Set these only if you want to pin verified offline snapshots when the public proxy sleeps:
   verifiedSnapshot: {
     totalSolved: number | null;
     easySolved: number | null;
@@ -19,15 +18,15 @@ export interface LeetCodeFallbackConfig {
 }
 
 export const LEETCODE_CONFIG: LeetCodeFallbackConfig = {
-  username: 'manankochar',
-  profileUrl: 'https://leetcode.com/manankochar',
+  username: 'rZoCmrZgCM',
+  profileUrl: 'https://leetcode.com/u/rZoCmrZgCM/',
   verifiedSnapshot: {
-    totalSolved: null,
-    easySolved: null,
-    mediumSolved: null,
-    hardSolved: null,
+    totalSolved: 159,
+    easySolved: 67,
+    mediumSolved: 71,
+    hardSolved: 21,
     contestRating: null,
-    ranking: null,
+    ranking: 1135613,
   },
   coreTracks: [
     'Arrays, Hashing & Sliding Window',
