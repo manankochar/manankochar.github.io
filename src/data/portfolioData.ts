@@ -73,7 +73,7 @@ export const PROFILE = {
   linkedinUrl: 'https://linkedin.com/in/manankochar',
   leetcodeUrl: 'https://leetcode.com/u/rZoCmrZgCM/',
   resumePath: '/Manan_Kochar_Resume.pdf',
-  resumeDriveUrl: 'https://drive.google.com/file/d/1s7Um51bt461J-z7_GX0x3iAL3B31QKtq/view?usp=drive_link',
+  resumeDriveUrl: 'https://drive.google.com/file/d/1s7Um51bt461J-z7_GX0x3iAL3B31QKtq/view',
   statusText: 'Open to Opportunities',
   degree: 'B.Tech in Computer Science Engineering (2023–2027)',
 };

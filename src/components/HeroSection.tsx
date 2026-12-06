@@ -17,6 +17,7 @@ import { InteractiveTerminal } from './InteractiveTerminal';
 interface HeroSectionProps {
   onToggleMatrix: () => void;
   onSelectProject: (id: string) => void;
+  onOpenResume: () => void;
 }
 
 function useTypewriter(words: string[], typingSpeed = 58, deletingSpeed = 34, pauseMs = 1500) {
@@ -85,7 +86,7 @@ function useNewDelhiClock() {
   return timeStr;
 }
 
-export function HeroSection({ onToggleMatrix, onSelectProject }: HeroSectionProps) {
+export function HeroSection({ onToggleMatrix, onSelectProject, onOpenResume }: HeroSectionProps) {
   const typedTitle = useTypewriter(PROFILE.animatedTitles);
   const delhiTime = useNewDelhiClock();
 
@@ -167,14 +168,14 @@ export function HeroSection({ onToggleMatrix, onSelectProject }: HeroSectionProp
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
 
-            <a
-              href={PROFILE.resumePath}
-              download="Manan_Kochar_Resume.pdf"
+            <button
+              type="button"
+              onClick={onOpenResume}
               className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-[#0b0f17] px-5 py-3 font-mono text-sm font-medium text-slate-100 transition hover:border-sky-400/60 hover:text-sky-300"
             >
               <FileDown className="h-4 w-4 text-sky-400" />
-              <span>Download Resume</span>
-            </a>
+              <span>Resume</span>
+            </button>
 
             <a
               href="#contact"
@@ -238,6 +239,7 @@ export function HeroSection({ onToggleMatrix, onSelectProject }: HeroSectionProp
             <InteractiveTerminal
               onToggleMatrix={onToggleMatrix}
               onSelectProject={onSelectProject}
+              onOpenResume={onOpenResume}
             />
 
             {/* Mini Telemetry Strip below terminal */}

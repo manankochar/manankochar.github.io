@@ -11,6 +11,7 @@ interface TerminalLine {
 interface InteractiveTerminalProps {
   onToggleMatrix: () => void;
   onSelectProject?: (id: string) => void;
+  onOpenResume?: () => void;
 }
 
 const INITIAL_HISTORY: TerminalLine[] = [
@@ -26,7 +27,11 @@ const INITIAL_HISTORY: TerminalLine[] = [
 
 const QUICK_COMMANDS = ['help', 'about', 'skills', 'projects', 'experience', 'github', 'resume', 'contact'];
 
-export function InteractiveTerminal({ onToggleMatrix, onSelectProject }: InteractiveTerminalProps) {
+export function InteractiveTerminal({
+  onToggleMatrix,
+  onSelectProject,
+  onOpenResume,
+}: InteractiveTerminalProps) {
   const [lines, setLines] = useState<TerminalLine[]>(INITIAL_HISTORY);
   const [input, setInput] = useState('');
   const [cmdHistory, setCmdHistory] = useState<string[]>([
@@ -152,15 +157,10 @@ export function InteractiveTerminal({ onToggleMatrix, onSelectProject }: Interac
         break;
       case 'resume':
         out.push(
-          { type: 'accent', text: 'Triggering resume PDF download (Manan_Kochar_Resume.pdf)...' },
-          { type: 'out', text: `Google Drive mirror: ${PROFILE.resumeDriveUrl}` },
+          { type: 'accent', text: 'Opening Resume options (View online or Download PDF)...' },
+          { type: 'out', text: `Drive: ${PROFILE.resumeDriveUrl}` },
         );
-        {
-          const a = document.createElement('a');
-          a.href = PROFILE.resumePath;
-          a.download = 'Manan_Kochar_Resume.pdf';
-          a.click();
-        }
+        onOpenResume?.();
         break;
       case 'leetcode':
         out.push({ type: 'accent', text: `Opening LeetCode DSA dashboard (${PROFILE.leetcodeUrl})...` });

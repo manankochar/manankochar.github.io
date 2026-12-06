@@ -11,6 +11,7 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar, type ThemePreset } from './components/Navbar';
 import { NerdCompanion } from './components/NerdCompanion';
 import { NeuralBackground } from './components/NeuralBackground';
+import { ResumeModal } from './components/ResumeModal';
 import { SkillsSection } from './components/SkillsSection';
 import { PROFILE } from './data/portfolioData';
 
@@ -52,6 +53,7 @@ export function App() {
   const [booted, setBooted] = useState(false);
   const [theme, setTheme] = useState<ThemePreset>('cyber');
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [matrixBoost, setMatrixBoost] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -130,6 +132,7 @@ export function App() {
           theme={theme}
           onThemeChange={setTheme}
           onOpenPalette={() => setPaletteOpen(true)}
+          onOpenResume={() => setResumeOpen(true)}
         />
 
         <main className="w-full min-w-0 flex-1 overflow-x-clip">
@@ -139,6 +142,7 @@ export function App() {
               setSelectedProjectId(id);
               document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
             }}
+            onOpenResume={() => setResumeOpen(true)}
           />
 
           <AboutSection />
@@ -208,6 +212,8 @@ export function App() {
           <ArrowUp className="h-4 w-4" />
         </button>
       )}
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
 
       <NerdCompanion />
     </div>

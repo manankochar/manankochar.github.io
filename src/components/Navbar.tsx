@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Command, FileDown, Menu, Palette, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
 
 export type ThemePreset = 'cyber' | 'neural' | 'matrix';
 
@@ -8,6 +7,7 @@ interface NavbarProps {
   theme: ThemePreset;
   onThemeChange: (t: ThemePreset) => void;
   onOpenPalette: () => void;
+  onOpenResume: () => void;
 }
 
 const NAV_LINKS = [
@@ -26,7 +26,7 @@ const THEMES: { id: ThemePreset; label: string; dot: string }[] = [
   { id: 'matrix', label: 'Matrix Phosphor', dot: '#10b981' },
 ];
 
-export function Navbar({ theme, onThemeChange, onOpenPalette }: NavbarProps) {
+export function Navbar({ theme, onThemeChange, onOpenPalette, onOpenResume }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -143,14 +143,14 @@ export function Navbar({ theme, onThemeChange, onOpenPalette }: NavbarProps) {
             </span>
           </button>
 
-          <a
-            href={PROFILE.resumePath}
-            download="Manan_Kochar_Resume.pdf"
+          <button
+            type="button"
+            onClick={onOpenResume}
             className="hidden items-center gap-1.5 rounded border border-[#00ff9d]/40 bg-[#00ff9d]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#00ff9d] transition hover:bg-[#00ff9d]/20 sm:inline-flex"
           >
             <FileDown className="h-3.5 w-3.5" />
             <span>Resume</span>
-          </a>
+          </button>
 
           <button
             type="button"
@@ -191,15 +191,17 @@ export function Navbar({ theme, onThemeChange, onOpenPalette }: NavbarProps) {
               <Command className="h-3.5 w-3.5 text-sky-400" />
               Command Palette
             </button>
-            <a
-              href={PROFILE.resumePath}
-              download="Manan_Kochar_Resume.pdf"
-              onClick={() => setMobileOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenResume();
+              }}
               className="flex flex-1 items-center justify-center gap-1.5 rounded border border-[#00ff9d]/40 bg-[#00ff9d]/10 py-2 font-mono text-xs text-[#00ff9d]"
             >
               <FileDown className="h-3.5 w-3.5" />
               Resume PDF
-            </a>
+            </button>
           </div>
         </div>
       )}
